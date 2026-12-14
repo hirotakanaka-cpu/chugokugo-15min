@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>中国語15分レッスン</title>
+<meta name="claude:search" content="中国語の入門者が1日15分で進める勉強アプリ。全12課で、単語カードで覚え、ピンインの声調を聞き分け、短い会話文を遅い・普通・速いの速さで聞き、確認テストで仕上げる。間違えた問題は復習リストにたまる。ベージュの落ち着いた画面に赤い漢字のスマホ向けアプリで、中国語単語帳、HSK入門ドリルのようなもの。">
+<meta name="theme-color" content="#f6f1e8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f1e8,#1b1613);--card:light-dark(#fffcf6,#26201b);--line:light-dark(#e5dac8,#3a312a);
+--ink:light-dark(#2a211b,#f2e9dd);--mut:light-dark(#7b6d60,#b2a493);--red:light-dark(#b3322a,#ee7d6c);
+--redbg:light-dark(#f7e2dd,#45231d);--on:light-dark(#fff,#1b1613);--grn:light-dark(#2d7647,#7fcb97);
+--grnbg:light-dark(#e1efe4,#1e3727);--chip:light-dark(#eee5d6,#342b24);--yel:light-dark(#8a5a00,#e9c26a);--yelbg:light-dark(#f6ead0,#3a2f19)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Zen Kaku Gothic New','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;-webkit-user-select:none;user-select:none}
+button:focus-visible,.card:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.zh{font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif}
+.zhs{font-family:'Noto Serif SC','Songti SC','STSong',serif;font-weight:700}
+.py{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;letter-spacing:.01em}
+.wrap{max-width:640px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right)) calc(32px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+.top{display:flex;align-items:center;gap:12px;padding:calc(14px + env(safe-area-inset-top)) 0 14px}
+.top h1{font-size:17px;margin:0;flex:1;font-weight:700}
+.icon{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--card);border:1px solid var(--line)}
+.icon svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px}
+.hero{padding:22px 20px 20px}
+.meta{font-size:13px;color:var(--mut);font-weight:500}
+.hrow{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin:6px 0 2px}
+.hrow h2{font-size:clamp(30px,8vw,40px);line-height:1.05;margin:0}
+.big{color:var(--red);font-size:clamp(46px,14vw,72px);line-height:1}
+.hpy{color:var(--red);font-size:15px;text-align:end;margin-top:2px}
+.sub{color:var(--mut);font-size:15px;margin:8px 0 2px}
+.parts{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 14px}
+.parts span{background:var(--chip);border-radius:999px;padding:3px 10px;font-size:13px}
+.badge{display:inline-block;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700;background:var(--chip);white-space:nowrap}
+.b-rev{background:var(--redbg);color:var(--red)}.b-ok{background:var(--grnbg);color:var(--grn)}
+.pri{display:block;width:100%;min-height:56px;border-radius:999px;background:var(--red);color:var(--on);font-weight:700;font-size:17px;letter-spacing:.08em}
+.pri:disabled{opacity:.4}
+.sec{display:block;width:100%;min-height:56px;border-radius:999px;background:var(--card);border:1.5px solid var(--line);font-weight:700;font-size:16px}
+.rows{display:grid;gap:10px;margin:14px 0 0}
+.row{display:flex;align-items:center;gap:10px;padding:14px 18px;min-height:58px;text-align:start;width:100%}
+.row b{flex:1}.row .r{color:var(--mut);font-size:14px}
+.row:disabled{opacity:.55}
+h3{font-size:20px;margin:30px 0 10px}h3 small{font-size:14px;color:var(--mut);font-weight:500;margin-inline-start:8px}
+.les{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:14px 16px;width:100%;text-align:start}
+.les .n{font-family:'Noto Serif SC',serif;font-size:22px;color:var(--mut);text-align:center}
+.les .t{font-weight:700;font-size:17px}.les .t .zh{color:var(--red);font-weight:500;font-size:15px;margin-inline-start:8px}
+.les .s{color:var(--mut);font-size:13px}
+.les .st{text-align:end;font-size:12px;color:var(--mut);display:grid;gap:4px;justify-items:end}
+.tones{display:grid;gap:8px}
+.tone{display:grid;grid-template-columns:52px 46px minmax(0,1fr);align-items:center;gap:12px;padding:10px 14px;text-align:start;width:100%}
+.tone .zhs{font-size:30px;line-height:1}.tone svg{width:46px;height:30px}
+.tone .d{font-size:14px}.tone .d i{font-style:normal;color:var(--mut);display:block;font-size:13px}
+.note{font-size:13px;color:var(--mut);margin:18px 2px 0}
+/* lesson view */
+.lv{min-height:100%;display:flex;flex-direction:column}
+.lt{position:sticky;top:0;z-index:2;background:var(--bg);padding:calc(10px + env(safe-area-inset-top)) 0 8px}
+.ltr{display:flex;align-items:center;gap:10px}
+.ltr .lab{flex:1;font-weight:700;font-size:15px}
+.bar{height:6px;background:var(--chip);border-radius:9px;margin-top:10px;overflow:hidden}.bar i{display:block;height:100%;background:var(--red);border-radius:9px;transition:width .3s}
+.seg{display:inline-flex;background:var(--chip);border-radius:999px;padding:3px}
+.seg button{min-height:36px;padding:0 12px;border-radius:999px;font-size:14px;font-weight:500;color:var(--mut)}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px #0002;font-weight:700}
+.lb{flex:1;padding:8px 0 16px}
+.foot{position:sticky;bottom:0;background:var(--bg);padding:10px 0 calc(14px + env(safe-area-inset-bottom));display:flex;gap:10px}
+.foot>*{flex:1}
+.flash{min-height:min(52vh,420px);display:grid;place-items:center;text-align:center;padding:26px 18px;width:100%;position:relative}
+.flash .zhs{font-size:clamp(54px,17vw,88px);line-height:1.1}
+.flash .py{font-size:26px;color:var(--red);margin-top:10px}
+.flash .ja{font-size:20px;margin-top:6px}
+.flash .hint{position:absolute;bottom:14px;left:0;right:0;font-size:13px;color:var(--mut)}
+.spk{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:999px;background:var(--chip);font-weight:700;font-size:14px;margin-top:14px}
+.spk svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.qk{font-size:14px;color:var(--mut);font-weight:700;margin:8px 0 6px}
+.qp{padding:22px 18px;text-align:center;margin-bottom:14px}
+.qp .zhs{font-size:clamp(40px,12vw,60px);line-height:1.15}
+.qp .ja{font-size:22px;font-weight:700}
+.qp .py{font-size:26px;color:var(--red)}
+.play{width:96px;height:96px;border-radius:50%;background:var(--red);color:var(--on);display:inline-grid;place-items:center}
+.play svg{width:40px;height:40px;fill:currentColor}
+.ch{display:grid;gap:10px}
+.ch button{min-height:58px;padding:10px 16px;border-radius:14px;background:var(--card);border:1.5px solid var(--line);font-size:18px;text-align:start;display:flex;align-items:center;gap:10px}
+.ch button.py{font-size:22px}.ch button.zh{font-size:21px}
+.ch button.ok{border-color:var(--grn);background:var(--grnbg);color:var(--grn);font-weight:700}
+.ch button.ng{border-color:var(--red);background:var(--redbg);color:var(--red)}
+.ch button:disabled{cursor:default}
+.ex{margin-top:14px;padding:14px 16px;display:grid;gap:2px}
+.ex .res{font-weight:700}.ex .res.ok{color:var(--grn)}.ex .res.ng{color:var(--red)}
+.ex .zh{font-size:22px}.ex .py{color:var(--red)}
+.dl{display:grid;gap:10px}
+.line{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;padding:12px 14px;text-align:start;width:100%}
+.line .who{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;background:var(--chip)}
+.line.B .who{background:var(--redbg);color:var(--red)}
+.line .zh{font-size:20px;line-height:1.45}.line .py{font-size:15px;color:var(--red)}.line .ja{font-size:14px;color:var(--mut)}
+.line.on{border-color:var(--red);box-shadow:0 0 0 2px var(--red) inset}
+.tg{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.tg button{min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);font-size:14px;font-weight:500}
+.tg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.score{text-align:center;padding:28px 16px}
+.score .zhs{font-size:64px;color:var(--red);line-height:1}
+.miss{display:grid;gap:8px;margin-top:12px}
+.miss div{padding:10px 14px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.miss .zh{font-size:19px}.miss .py{color:var(--red)}
+.sheet{position:fixed;inset:0;background:#0006;display:flex;align-items:flex-end;justify-content:center;z-index:9}
+.sheet .in{background:var(--bg);width:100%;max-width:640px;border-radius:20px 20px 0 0;padding:20px max(18px,env(safe-area-inset-left)) calc(20px + env(safe-area-inset-bottom));display:grid;gap:16px}
+.sheet h4{margin:0;font-size:18px}
+.set{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.sw{width:56px;height:34px;border-radius:99px;background:var(--chip);position:relative}
+.sw::after{content:'';position:absolute;top:4px;left:4px;width:26px;height:26px;border-radius:50%;background:var(--card);box-shadow:0 1px 3px #0003;transition:left .2s}
+.sw[aria-pressed=true]{background:var(--red)}.sw[aria-pressed=true]::after{left:26px}
+.danger{color:var(--red);font-weight:700;min-height:44px;text-align:start}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"><div class="wrap"><p class="note">読み込み中…</p></div></div>
+<script>
+{
+/* ===== 教材データ（[簡体字, ピンイン, 意味]、会話は [話し手, 簡体字, ピンイン, 意味]） ===== */
+const L=[
+{ja:'あいさつ',zh:'问好',py:'wènhǎo',sub:'おはよう・ありがとう・ごめんなさい',w:[
+['你好','nǐ hǎo','こんにちは'],['早上好','zǎoshang hǎo','おはようございます'],['晚上好','wǎnshang hǎo','こんばんは'],['谢谢','xièxie','ありがとう'],
+['不客气','bú kèqi','どういたしまして'],['对不起','duìbuqǐ','ごめんなさい'],['没关系','méi guānxi','大丈夫です・気にしないで'],['再见','zàijiàn','さようなら']],d:[
+['A','你好！','Nǐ hǎo!','こんにちは！'],['B','你好！你好吗？','Nǐ hǎo! Nǐ hǎo ma?','こんにちは！お元気ですか？'],
+['A','我很好，谢谢。你呢？','Wǒ hěn hǎo, xièxie. Nǐ ne?','元気です、ありがとう。あなたは？'],['B','我也很好。','Wǒ yě hěn hǎo.','わたしも元気です。'],
+['A','明天见！','Míngtiān jiàn!','また明日！'],['B','再见！','Zàijiàn!','さようなら！']]},
+{ja:'自己紹介',zh:'自我介绍',py:'zìwǒ jièshào',sub:'名前・国籍・職業を言う',w:[
+['我','wǒ','わたし'],['你','nǐ','あなた'],['他','tā','彼'],['叫','jiào','（名前を）〜という'],
+['是','shì','〜である'],['日本人','Rìběnrén','日本人'],['中国人','Zhōngguórén','中国人'],['公司职员','gōngsī zhíyuán','会社員']],d:[
+['A','你叫什么名字？','Nǐ jiào shénme míngzi?','お名前は何ですか？'],['B','我叫田中。你呢？','Wǒ jiào Tiánzhōng. Nǐ ne?','田中といいます。あなたは？'],
+['A','我叫王明。','Wǒ jiào Wáng Míng.','王明といいます。'],['A','你是日本人吗？','Nǐ shì Rìběnrén ma?','日本の方ですか？'],
+['B','是，我是公司职员。','Shì, wǒ shì gōngsī zhíyuán.','はい、会社員です。'],['A','认识你很高兴。','Rènshi nǐ hěn gāoxìng.','お会いできてうれしいです。']]},
+{ja:'数字と値段',zh:'数字和价钱',py:'shùzì hé jiàqián',sub:'数の言い方と値段の聞き方',w:[
+['一','yī','1'],['二','èr','2'],['三','sān','3'],['五','wǔ','5'],
+['十','shí','10'],['一百','yìbǎi','100'],['块','kuài','元（お金の単位・話し言葉）'],['多少钱','duōshao qián','いくら']],d:[
+['A','这个多少钱？','Zhège duōshao qián?','これはいくらですか？'],['B','三十块。','Sānshí kuài.','30元です。'],
+['A','太贵了！便宜一点吧。','Tài guì le! Piányi yìdiǎn ba.','高すぎます！少し安くしてください。'],['B','二十五块，怎么样？','Èrshíwǔ kuài, zěnmeyàng?','25元でどうですか？'],
+['A','好，我要两个。','Hǎo, wǒ yào liǎng ge.','いいですね、2つください。'],['B','一共五十块。','Yígòng wǔshí kuài.','全部で50元です。']]},
+{ja:'時間と曜日',zh:'时间和星期',py:'shíjiān hé xīngqī',sub:'時刻・今日明日・曜日',w:[
+['今天','jīntiān','今日'],['明天','míngtiān','明日'],['昨天','zuótiān','昨日'],['现在','xiànzài','今'],
+['点','diǎn','〜時'],['半','bàn','半（30分）'],['星期一','xīngqīyī','月曜日'],['星期天','xīngqītiān','日曜日']],d:[
+['A','现在几点？','Xiànzài jǐ diǎn?','今何時ですか？'],['B','现在七点半。','Xiànzài qī diǎn bàn.','今7時半です。'],
+['A','今天星期几？','Jīntiān xīngqī jǐ?','今日は何曜日ですか？'],['B','今天星期五。','Jīntiān xīngqīwǔ.','今日は金曜日です。'],
+['A','明天你上班吗？','Míngtiān nǐ shàngbān ma?','明日は仕事ですか？'],['B','不上班，明天休息。','Bú shàngbān, míngtiān xiūxi.','仕事はありません、明日は休みです。']]},
+{ja:'家族',zh:'家人',py:'jiārén',sub:'家族の呼び方と人数',w:[
+['爸爸','bàba','お父さん'],['妈妈','māma','お母さん'],['哥哥','gēge','兄'],['姐姐','jiějie','姉'],
+['弟弟','dìdi','弟'],['妹妹','mèimei','妹'],['孩子','háizi','子ども'],['儿子','érzi','息子']],d:[
+['A','你家有几口人？','Nǐ jiā yǒu jǐ kǒu rén?','何人家族ですか？'],['B','我家有三口人。','Wǒ jiā yǒu sān kǒu rén.','3人家族です。'],
+['A','你有孩子吗？','Nǐ yǒu háizi ma?','お子さんはいますか？'],['B','有，我有一个儿子。','Yǒu, wǒ yǒu yí ge érzi.','はい、息子が一人います。'],
+['A','他几岁？','Tā jǐ suì?','何歳ですか？'],['B','他五岁。','Tā wǔ suì.','5歳です。']]},
+{ja:'食事',zh:'吃饭',py:'chīfàn',sub:'注文・飲み物・お会計',w:[
+['吃','chī','食べる'],['喝','hē','飲む'],['米饭','mǐfàn','ごはん'],['面条','miàntiáo','麺'],
+['水','shuǐ','水'],['茶','chá','お茶'],['啤酒','píjiǔ','ビール'],['好吃','hǎochī','おいしい']],d:[
+['A','欢迎光临！几位？','Huānyíng guānglín! Jǐ wèi?','いらっしゃいませ！何名様ですか？'],['B','一个人。','Yí ge rén.','一人です。'],
+['A','您想吃什么？','Nín xiǎng chī shénme?','何になさいますか？'],['B','我要一碗面条和一瓶啤酒。','Wǒ yào yì wǎn miàntiáo hé yì píng píjiǔ.','麺を1杯とビールを1本ください。'],
+['B','很好吃！买单。','Hěn hǎochī! Mǎidān.','とてもおいしい！お会計をお願いします。'],['A','一共四十八块。','Yígòng sìshíbā kuài.','全部で48元です。']]},
+{ja:'買い物',zh:'买东西',py:'mǎi dōngxi',sub:'買う・売る・大きさ・色',w:[
+['买','mǎi','買う'],['卖','mài','売る'],['大','dà','大きい'],['小','xiǎo','小さい'],
+['便宜','piányi','安い'],['贵','guì','（値段が）高い'],['红色','hóngsè','赤'],['衣服','yīfu','服']],d:[
+['A','我想买这件衣服。','Wǒ xiǎng mǎi zhè jiàn yīfu.','この服を買いたいです。'],['B','好的。您要什么颜色？','Hǎo de. Nín yào shénme yánsè?','かしこまりました。何色にしますか？'],
+['A','有没有红色的？','Yǒu méiyǒu hóngsè de?','赤はありますか？'],['B','有。这件怎么样？','Yǒu. Zhè jiàn zěnmeyàng?','あります。こちらはいかがですか？'],
+['A','有点儿小。有大一点的吗？','Yǒudiǎnr xiǎo. Yǒu dà yìdiǎn de ma?','少し小さいです。もう少し大きいのはありますか？'],['B','有，您试试。','Yǒu, nín shìshi.','ありますよ、試してみてください。']]},
+{ja:'道をたずねる',zh:'问路',py:'wèn lù',sub:'場所・方向・遠い近い',w:[
+['这儿','zhèr','ここ'],['那儿','nàr','あそこ'],['左','zuǒ','左'],['右','yòu','右'],
+['前面','qiánmiàn','前'],['远','yuǎn','遠い'],['近','jìn','近い'],['车站','chēzhàn','駅']],d:[
+['A','请问，车站在哪儿？','Qǐngwèn, chēzhàn zài nǎr?','すみません、駅はどこですか？'],['B','一直往前走。','Yìzhí wǎng qián zǒu.','まっすぐ前へ進んでください。'],
+['B','到路口往右拐。','Dào lùkǒu wǎng yòu guǎi.','交差点で右に曲がってください。'],['A','远不远？','Yuǎn bu yuǎn?','遠いですか？'],
+['B','不远，走路五分钟。','Bù yuǎn, zǒulù wǔ fēnzhōng.','遠くないです、歩いて5分です。'],['A','谢谢您！','Xièxie nín!','ありがとうございます！']]},
+{ja:'乗り物',zh:'交通',py:'jiāotōng',sub:'地下鉄・タクシー・空港',w:[
+['地铁','dìtiě','地下鉄'],['公交车','gōngjiāochē','バス'],['出租车','chūzūchē','タクシー'],['飞机','fēijī','飛行機'],
+['火车','huǒchē','列車'],['票','piào','切符'],['坐','zuò','（乗り物に）乗る'],['机场','jīchǎng','空港']],d:[
+['A','师傅，去机场。','Shīfu, qù jīchǎng.','運転手さん、空港までお願いします。'],['B','好的，请系好安全带。','Hǎo de, qǐng jìhǎo ānquándài.','はい、シートベルトをお締めください。'],
+['A','到机场要多长时间？','Dào jīchǎng yào duō cháng shíjiān?','空港までどのくらいかかりますか？'],['B','大概四十分钟。','Dàgài sìshí fēnzhōng.','だいたい40分です。'],
+['A','坐地铁快吗？','Zuò dìtiě kuài ma?','地下鉄は速いですか？'],['B','现在坐地铁更快。','Xiànzài zuò dìtiě gèng kuài.','今の時間は地下鉄のほうが速いですよ。']]},
+{ja:'天気',zh:'天气',py:'tiānqì',sub:'暑い寒い・雨・雪',w:[
+['天气','tiānqì','天気'],['热','rè','暑い'],['冷','lěng','寒い'],['下雨','xià yǔ','雨が降る'],
+['晴天','qíngtiān','晴れ'],['雪','xuě','雪'],['伞','sǎn','傘'],['冬天','dōngtiān','冬']],d:[
+['A','今天天气怎么样？','Jīntiān tiānqì zěnmeyàng?','今日の天気はどうですか？'],['B','今天很冷。','Jīntiān hěn lěng.','今日はとても寒いです。'],
+['A','明天会下雨吗？','Míngtiān huì xià yǔ ma?','明日は雨が降りますか？'],['B','听说明天会下雪。','Tīngshuō míngtiān huì xià xuě.','明日は雪が降るそうです。'],
+['A','那我要带伞。','Nà wǒ yào dài sǎn.','では傘を持っていきます。'],['B','多穿点儿衣服！','Duō chuān diǎnr yīfu!','暖かくしてくださいね！']]},
+{ja:'趣味',zh:'爱好',py:'àihào',sub:'好きなことを話す・誘う',w:[
+['喜欢','xǐhuan','好きだ'],['看书','kàn shū','本を読む'],['音乐','yīnyuè','音楽'],['电影','diànyǐng','映画'],
+['运动','yùndòng','運動・スポーツ'],['唱歌','chàng gē','歌を歌う'],['周末','zhōumò','週末'],['一起','yìqǐ','一緒に']],d:[
+['A','你周末喜欢做什么？','Nǐ zhōumò xǐhuan zuò shénme?','週末は何をするのが好きですか？'],['B','我喜欢看电影。你呢？','Wǒ xǐhuan kàn diànyǐng. Nǐ ne?','映画を見るのが好きです。あなたは？'],
+['A','我喜欢运动，也喜欢听音乐。','Wǒ xǐhuan yùndòng, yě xǐhuan tīng yīnyuè.','スポーツが好きで、音楽を聞くのも好きです。'],['B','这个周末一起去看电影吧！','Zhège zhōumò yìqǐ qù kàn diànyǐng ba!','今週末、一緒に映画を見に行きましょう！'],
+['A','好啊！几点见？','Hǎo a! Jǐ diǎn jiàn?','いいですね！何時に会いましょうか？'],['B','下午两点吧。','Xiàwǔ liǎng diǎn ba.','午後2時にしましょう。']]},
+{ja:'ホテル',zh:'酒店',py:'jiǔdiàn',sub:'予約・チェックイン・朝食',w:[
+['酒店','jiǔdiàn','ホテル'],['房间','fángjiān','部屋'],['预订','yùdìng','予約する'],['护照','hùzhào','パスポート'],
+['钥匙','yàoshi','鍵'],['早饭','zǎofàn','朝ごはん'],['楼','lóu','〜階'],['退房','tuìfáng','チェックアウトする']],d:[
+['A','你好，我预订了一个房间。','Nǐ hǎo, wǒ yùdìng le yí ge fángjiān.','こんにちは、部屋を予約しています。'],['B','请给我看一下您的护照。','Qǐng gěi wǒ kàn yíxià nín de hùzhào.','パスポートを見せていただけますか。'],
+['B','您的房间在八楼，这是钥匙。','Nín de fángjiān zài bā lóu, zhè shì yàoshi.','お部屋は8階です。こちらが鍵です。'],['A','早饭几点开始？','Zǎofàn jǐ diǎn kāishǐ?','朝食は何時からですか？'],
+['B','早上七点开始。','Zǎoshang qī diǎn kāishǐ.','朝7時からです。'],['A','明天几点退房？','Míngtiān jǐ diǎn tuìfáng?','明日は何時にチェックアウトですか？']]}
+];
+const TONES=[['妈','mā','お母さん','第1声','高く平らに',[5,5]],['麻','má','麻（あさ）','第2声','下から上へ上げる',[3,5]],['马','mǎ','馬','第3声','低く抑えてから少し上げる',[2,1,4]],['骂','mà','しかる','第4声','高いところから一気に下げる',[5,1]],['吗','ma','〜か？（疑問）','軽声','軽く短く添える',[3]]];
+const QN=10,RATE={s:[.6,.7],n:[.9,1],f:[1.25,1.4]},SPEEDS=[['s','遅い'],['n','普通'],['f','速い']],KEY='zh15-v1';
+
+/* ===== 保存 ===== */
+let S={les:{},rev:[],weak:[],speed:'n',auto:true,up:0};
+try{const t=JSON.parse(localStorage.getItem(KEY)||'null');if(t&&typeof t==='object')S=Object.assign(S,t)}catch(e){}
+let remote=null,writing=false,again=false;
+function save(){S.up=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}push()}
+function push(){if(!remote)return;if(writing){again=true;return}writing=true;
+ remote.set(JSON.parse(JSON.stringify(S))).catch(()=>{}).finally(()=>{writing=false;if(again){again=false;push()}})}
+
+/* ===== 音声 ===== */
+let zhv=null,tts=null;
+const hasSS='speechSynthesis' in window;
+function pickV(){if(!hasSS)return;const v=speechSynthesis.getVoices();zhv=v.find(x=>/zh[-_]CN/i.test(x.lang))||v.find(x=>/^zh/i.test(x.lang)&&!/HK|TW|yue/i.test(x.lang))||v.find(x=>/^(zh|cmn)/i.test(x.lang))||null}
+if(hasSS){pickV();speechSynthesis.addEventListener?.('voiceschanged',pickV)}
+function stopSp(){try{hasSS&&speechSynthesis.cancel()}catch(e){}try{tts&&tts.stop()}catch(e){}}
+function speak(t){return new Promise(res=>{
+ const r=RATE[S.speed]||RATE.n;
+ if(hasSS&&(zhv||!tts)){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='zh-CN';if(zhv)u.voice=zhv;u.rate=r[0];
+  let done=false;const fin=()=>{if(!done){done=true;res()}};u.onend=fin;u.onerror=fin;setTimeout(fin,1500+t.length*900/r[0]);speechSynthesis.speak(u)}catch(e){res()}}
+ else if(tts){tts.speak(t,{language:'zh-CN',rate:r[1]}).then(res,res)}else res()})}
+function voiceNote(){return zhv?'端末の中国語音声（'+zhv.name+'）で読み上げます。':tts?'Claudeの音声で読み上げます。':hasSS?'中国語の音声が見つかっていません。端末の設定で中国語（普通話）の音声を追加すると聞けるようになります。':'この端末では読み上げが使えません。'}
+
+/* ===== 道具 ===== */
+const $=s=>document.querySelector(s),app=$('#app');
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const today=()=>{const d=new Date();return d.getFullYear()+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+String(d.getDate()).padStart(2,'0')};
+const IC={x:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',dots:'<svg viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3.2"/></svg>',
+ spk:'<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>',
+ play:'<svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg>'};
+const mascot='<svg viewBox="0 0 64 64" width="44" height="44" aria-hidden="true"><ellipse cx="32" cy="55" rx="20" ry="4" fill="#0002"/><path d="M8 40c0-15 11-26 24-26s24 11 24 26c0 9-11 14-24 14S8 49 8 40z" fill="#fbf4e8" stroke="#d9c9ad" stroke-width="1.5"/><path d="M32 14c-3 3-2 7 0 8 2-1 3-5 0-8zM24 18c1 3 4 5 6 5M40 18c-1 3-4 5-6 5" fill="none" stroke="#d9c9ad" stroke-width="1.5" stroke-linecap="round"/><circle cx="25" cy="37" r="2.2" fill="#2a211b"/><circle cx="39" cy="37" r="2.2" fill="#2a211b"/><path d="M29 42q3 3 6 0" fill="none" stroke="#2a211b" stroke-width="1.6" stroke-linecap="round"/><circle cx="20" cy="42" r="3" fill="#f0a99c" opacity=".7"/><circle cx="44" cy="42" r="3" fill="#f0a99c" opacity=".7"/></svg>';
+const segH=()=>'<div class="seg" role="group" aria-label="読み上げの速さ">'+SPEEDS.map(([k,t])=>`<button data-sp="${k}" aria-pressed="${S.speed===k}">${t}</button>`).join('')+'</div>';
+
+/* 声調を変えたピンイン（最後の声調記号だけを変える） */
+const TM={a:'āáǎà',e:'ēéěè',i:'īíǐì',o:'ōóǒò',u:'ūúǔù',ü:'ǖǘǚǜ',A:'ĀÁǍÀ',E:'ĒÉĚÈ',O:'ŌÓǑÒ'};
+const REV={};for(const b in TM)[...TM[b]].forEach((c,t)=>REV[c]=[b,t]);
+function toneVars(p){const ch=[...p];let k=-1;ch.forEach((c,i)=>{if(REV[c])k=i});if(k<0)return[];const[b,t]=REV[ch[k]];
+ return[0,1,2,3].filter(x=>x!==t).map(x=>{const c=ch.slice();c[k]=TM[b][x];return c.join('')})}
+
+/* ===== 問題 ===== */
+function others(right,arr,need){return shuf([...new Set(arr.filter(x=>x!==right))]).slice(0,need)}
+function allLines(){return L.flatMap(l=>l.d)}
+function mk(prompt,pk,right,pool,cls,extra){const ch=shuf([right,...others(right,pool,3)]);return Object.assign({prompt,pk,right,ch,cls},extra)}
+function Q(id){const[li,k]=id.split('-'),l=L[li-1];if(!l)return null;const n=+k.slice(1),W=l.w,D=l.d;
+ if(k[0]==='p'){const w=W[4+n];return{kind:'発音',label:'聞こえた発音はどれ？',audio:w[0],show:w[0],ch:shuf([w[1],...toneVars(w[1])]),right:w[1],cls:'py',ex:w}}
+ if(n===0){const w=W[0];return Object.assign(mk(w[0],'zh',w[2],W.map(x=>x[2]),''),{kind:'テスト',label:'この単語の意味は？',ex:w})}
+ if(n===1){const w=W[1];return Object.assign(mk(w[2],'ja',w[0],W.map(x=>x[0]),'zh'),{kind:'テスト',label:'中国語ではどれ？',ex:w})}
+ if(n===2){const w=W[2];return{kind:'テスト',label:'正しいピンインはどれ？',prompt:w[0],pk:'zh',ch:shuf([w[1],...toneVars(w[1])]),right:w[1],cls:'py',ex:w}}
+ if(n===3){const w=W[3];return Object.assign(mk('','',w[0],W.map(x=>x[0]),'zh'),{kind:'テスト',label:'聞こえた単語はどれ？',audio:w[0],ex:w})}
+ if(n===4){const d=D[3];let pool=D.map(x=>x[3]);if(pool.length<4)pool=pool.concat(allLines().map(x=>x[3]));return Object.assign(mk('','',d[3],pool,''),{kind:'テスト',label:'会話の一文です。意味はどれ？',audio:d[1],ex:[d[1],d[2],d[3]]})}
+ const d=D[0];return Object.assign(mk(d[3],'ja',d[1],D.map(x=>x[1]),'zh'),{kind:'テスト',label:'中国語ではどれ？',ex:[d[1],d[2],d[3]]})}
+const lesQ=li=>[0,1,2,3].map(i=>li+'-p'+i).concat([0,1,2,3,4,5].map(i=>li+'-t'+i));
+
+/* ===== 状態 ===== */
+const revOf=li=>S.rev.filter(x=>x.startsWith(li+'-')).length;
+function status(li){const r=S.les[li];if(revOf(li))return['要復習','b-rev'];if(r&&r.last===QN)return['全問正解','b-ok'];if(r)return['挑戦中',''];return null}
+function todayLi(){for(let i=1;i<=L.length;i++){const r=S.les[i];if(!r||r.last<QN||revOf(i))return i}return 1}
+
+/* ===== ホーム ===== */
+let sess=null,sheet=false,resetArm=false;
+function home(){sess=null;stopSp();const li=todayLi(),l=L[li-1],st=status(li),wk=S.weak.length,rv=S.rev.length;
+ const learned=Object.keys(S.les).length;
+ app.innerHTML=`<div class="wrap">
+<header class="top">${mascot}<h1>中国語 15分レッスン</h1><button class="icon" id="opt" aria-label="設定">${IC.dots}</button></header>
+<section class="box hero">
+ <div class="meta">今日のレッスン ・ ${today()} ・ 約15分</div>
+ <div class="hrow"><h2>${l.ja}</h2><div><div class="big zhs" lang="zh-CN">${l.zh}</div><div class="hpy py">${l.py}</div></div></div>
+ <div class="sub">第${li}課 ・ ${l.sub}</div>
+ <div class="parts"><span>単語8</span><span>発音4</span><span>会話6文</span><span>テスト6問</span>${st?`<span class="badge ${st[1]}">${st[0]}</span>`:''}</div>
+ <button class="pri" data-go="${li}">レッスンをはじめる</button>
+</section>
+<div class="rows">
+ <button class="box row" id="rv" ${rv?'':'disabled'}><b>復習リスト</b><span class="r">${rv?'間違えた問題 '+rv+'件 ›':'間違えた問題はありません'}</span></button>
+ <button class="box row" id="wk" ${wk?'':'disabled'}><b>苦手な単語</b><span class="r">${wk?'「まだ」の単語 '+wk+'語 ›':'まだありません'}</span></button>
+ <button class="box row" id="al"><b>単語カード</b><span class="r">${learned?'学習した課から20語 ›':'第1課から20語 ›'}</span></button>
+</div>
+<h3>レッスン一覧<small>全${L.length}課</small></h3>
+<div class="rows">${L.map((x,i)=>{const n=i+1,s=status(n),r=S.les[n];return`<button class="box les" data-go="${n}"><span class="n">${n}</span><span><span class="t">${x.ja}<span class="zh" lang="zh-CN">${x.zh}</span></span><span class="s" style="display:block">${x.sub}</span></span><span class="st">${s?`<span class="badge ${s[1]}">${s[0]}</span>`:''}<span>${r?r.last+'/'+QN+'問正解':QN+'問'}</span></span></button>`}).join('')}</div>
+<h3>声調のきほん<small>タップで聞く</small></h3>
+<div class="tones">${TONES.map((t,i)=>`<button class="box tone" data-tone="${i}"><span class="zhs" lang="zh-CN">${t[0]}</span>${contour(t[5])}<span class="d"><b class="py">${t[1]}</b>　${t[3]}・${t[2]}<i>${t[4]}</i></span></button>`).join('')}</div>
+<p class="note">${voiceNote()} 電車ではイヤホンをつけて使ってください。音が出せないときは、問題画面の「ピンインを見る」で答えを確かめられます。</p>
+</div>${sheet?sheetH():''}`;
+}
+function contour(p){const y=v=>26-(v-1)*5.5;const x=p.length===1?[23]:p.length===2?[6,40]:[6,22,40];
+ if(p.length===1)return`<svg viewBox="0 0 46 30"><circle cx="23" cy="${y(p[0])}" r="3.5" fill="var(--red)"/></svg>`;
+ return`<svg viewBox="0 0 46 30"><path d="M2 4H44M2 26H44" stroke="var(--line)" stroke-width="1"/><polyline points="${p.map((v,i)=>x[i]+','+y(v)).join(' ')}" fill="none" stroke="var(--red)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`}
+function sheetH(){return`<div class="sheet" id="sh"><div class="in" role="dialog" aria-label="設定">
+<div class="set"><h4>設定</h4><button class="icon" id="shx" aria-label="閉じる">${IC.x}</button></div>
+<div class="set"><span>読み上げの速さ</span>${segH()}</div>
+<div class="set"><span>カードをめくったら自動で読み上げ</span><button class="sw" id="auto" aria-pressed="${S.auto}" aria-label="自動で読み上げ"></button></div>
+<div class="note" style="margin:0">${voiceNote()}</div>
+<button class="danger" id="rst">${resetArm?'もう一度押すと、すべての記録を消します':'学習記録をリセット'}</button>
+</div></div>`}
+
+/* ===== レッスン・復習 ===== */
+function startLesson(li){const l=L[li-1];
+ sess={mode:'les',li,steps:[{t:'deck',q:l.w.map((_,i)=>li+'.'+i),tries:{},ok:0,flip:false,total:8},...lesQ(li).slice(0,4).map(id=>({t:'q',id})),{t:'dlg',py:true,ja:true,on:-1},...lesQ(li).slice(4).map(id=>({t:'q',id})),{t:'end'}],i:0,score:0,miss:[]};go()}
+function startReview(){const ids=S.rev.slice(0,15);sess={mode:'rev',steps:[...ids.map(id=>({t:'q',id})),{t:'end'}],i:0,score:0,miss:[]};go()}
+function startDeck(ids,mode){sess={mode,steps:[{t:'deck',q:ids,tries:{},ok:0,flip:false,total:ids.length},{t:'end'}],i:0,score:0,miss:[],known:0,weakN:0};go()}
+const W=id=>{const[a,b]=id.split('.');return L[a-1].w[b]};
+
+function go(){stopSp();const st=sess.steps[sess.i];window.scrollTo(0,0);
+ if(st.t==='end')return finish();
+ if(st.t==='q'&&!st.q)st.q=Q(st.id);render(true)}
+function label(st){if(st.t==='deck')return(sess.mode==='les'?'単語 ':'単語カード ')+Math.min(st.total,st.ok+1)+'/'+st.total;
+ if(st.t==='dlg')return'会話';const q=st.q;const qs=sess.steps.filter(s=>s.t==='q'),k=qs.indexOf(st);
+ if(sess.mode==='rev')return'復習 '+(k+1)+'/'+qs.length;const same=qs.filter(s=>s.id.split('-')[1][0]===st.id.split('-')[1][0]);return q.kind+' '+(same.indexOf(st)+1)+'/'+same.length}
+function render(first){const st=sess.steps[sess.i],pct=Math.round(100*sess.i/(sess.steps.length-1));let body='',foot='';
+ if(st.t==='deck'){const id=st.q[0],w=W(id);
+  body=`<div class="box flash card" id="card" tabindex="0" role="button" aria-label="カードをめくる">${st.flip?`<div><div class="zhs" lang="zh-CN">${w[0]}</div><div class="py">${w[1]}</div><div class="ja">${w[2]}</div><button class="spk" id="say">${IC.spk}もう一度聞く</button></div>`:`<div><div class="zhs" lang="zh-CN">${w[0]}</div></div><div class="hint">タップでめくる</div>`}</div>
+  <p class="note" style="text-align:center">のこり ${st.q.length}枚</p>`;
+  foot=st.flip?`<button class="sec" id="mada">まだ</button><button class="pri" id="obe">覚えた</button>`:`<button class="pri" id="flip">めくる</button>`}
+ else if(st.t==='dlg'){const l=L[sess.li-1];
+  body=`<div class="tg"><button data-tg="py" aria-pressed="${st.py}">ピンイン</button><button data-tg="ja" aria-pressed="${st.ja}">日本語訳</button></div>
+  <div class="dl">${l.d.map((d,i)=>`<button class="box line ${d[0]}${st.on===i?' on':''}" data-ln="${i}"><span class="who">${d[0]}</span><span><span class="zh" lang="zh-CN" style="display:block">${d[1]}</span>${st.py?`<span class="py" style="display:block">${d[2]}</span>`:''}${st.ja?`<span class="ja" style="display:block">${d[3]}</span>`:''}</span></button>`).join('')}</div>
+  <p class="note">一文ずつタップすると読み上げます。慣れたらピンインや日本語訳を隠して聞いてみましょう。</p>`;
+  foot=`<button class="sec" id="all">${IC.play.replace('<svg','<svg style="width:18px;height:18px;fill:currentColor;vertical-align:-3px"')} 全部聞く</button><button class="pri" id="nx">次へ</button>`}
+ else{const q=st.q,a=st.ans;
+  const pr=q.audio&&!q.show&&!q.prompt?`<button class="play" id="pl" aria-label="もう一度聞く">${IC.play}</button><div style="margin-top:10px"><button class="spk" id="peek">${st.peek?'<span class="zh" lang="zh-CN">'+q.ex[0]+'</span>　<span class="py">'+q.ex[1]+'</span>':'ピンインを見る'}</button></div>`
+   :q.show?`<div class="zhs" lang="zh-CN">${q.show}</div><button class="spk" id="pl">${IC.spk}もう一度聞く</button>`
+   :q.pk==='zh'?`<div class="zhs" lang="zh-CN">${q.prompt}</div>`:`<div class="ja">${q.prompt}</div>`;
+  body=`<div class="qk">${q.label}</div><div class="box qp">${pr}</div>
+  <div class="ch">${q.ch.map((c,i)=>`<button data-c="${i}" class="${q.cls} ${a!=null?(c===q.right?'ok':(i===a?'ng':'')):''}" ${a!=null?'disabled':''} ${q.cls==='zh'?'lang="zh-CN"':''}>${c}</button>`).join('')}</div>
+  ${a!=null?`<div class="box ex"><span class="res ${q.ch[a]===q.right?'ok':'ng'}">${q.ch[a]===q.right?'正解':'不正解 ・ 復習リストに入れました'}</span><span class="zh" lang="zh-CN">${q.ex[0]}</span><span class="py">${q.ex[1]}</span><span>${q.ex[2]}</span><span><button class="spk" id="exs">${IC.spk}聞く</button></span></div>`:''}`;
+  foot=a!=null?`<button class="pri" id="nx">次へ</button>`:''}
+ app.innerHTML=`<div class="wrap lv"><div class="lt"><div class="ltr"><button class="icon" id="cl" aria-label="やめる">${IC.x}</button><span class="lab">${label(st)}</span>${segH()}</div><div class="bar"><i style="width:${pct}%"></i></div></div>
+ <div class="lb">${body}</div>${foot?`<div class="foot">${foot}</div>`:''}</div>`;
+ if(first&&st.t==='q'&&st.q.audio&&st.ans==null)speak(st.q.audio)}
+
+function answer(i){const st=sess.steps[sess.i],q=st.q;if(st.ans!=null)return;st.ans=i;const ok=q.ch[i]===q.right;
+ if(ok){sess.score++;S.rev=S.rev.filter(x=>x!==st.id)}else{sess.miss.push(q.ex);if(!S.rev.includes(st.id))S.rev.push(st.id)}
+ save();render();speak(q.ex[0])}
+function deckAns(known){const st=sess.steps[sess.i],id=st.q.shift();
+ if(known){st.ok++;S.weak=S.weak.filter(x=>x!==id);if(sess.mode!=='les')sess.known++}
+ else{st.tries[id]=(st.tries[id]||0)+1;if(!S.weak.includes(id))S.weak.push(id);if(st.tries[id]<2)st.q.push(id);else st.ok++;if(sess.mode!=='les'&&st.tries[id]===1)sess.weakN++}
+ save();st.flip=false;if(!st.q.length){sess.i++;go()}else render()}
+
+function finish(){const m=sess.mode;let body;
+ if(m==='les'){const r=S.les[sess.li]||{best:0,tries:0};S.les[sess.li]={best:Math.max(r.best||0,sess.score),last:sess.score,tries:(r.tries||0)+1};save();
+  body=`<div class="box score"><div class="meta">第${sess.li}課 ${L[sess.li-1].ja} ・ おつかれさまでした</div><div class="zhs" style="margin:14px 0 6px">${sess.score}<small style="font-size:28px;color:var(--mut)">/${QN}</small></div><div>${sess.score===QN?'全問正解です。次の課へ進みましょう。':'間違えた問題は復習リストに入れました。'}</div></div>`}
+ else if(m==='rev'){const n=sess.steps.length-1;body=`<div class="box score"><div class="meta">復習</div><div class="zhs" style="margin:14px 0 6px">${sess.score}<small style="font-size:28px;color:var(--mut)">/${n}</small></div><div>正解した${sess.score}問を復習リストから外しました。のこり${S.rev.length}件です。</div></div>`}
+ else body=`<div class="box score"><div class="meta">単語カード</div><div class="zhs" style="margin:14px 0 6px">${sess.known}</div><div>語を「覚えた」にしました。苦手な単語はのこり${S.weak.length}語です。</div></div>`;
+ const miss=sess.miss.length?`<h3>見直す言葉</h3><div class="miss">${sess.miss.map(x=>`<div class="box"><span class="zh" lang="zh-CN">${x[0]}</span><span class="py">${x[1]}</span><span>${x[2]}</span></div>`).join('')}</div>`:'';
+ const nxt=m==='les'&&sess.li<L.length?`<button class="pri" data-go="${sess.li+1}">第${sess.li+1}課へ進む</button>`:'';
+ app.innerHTML=`<div class="wrap lv"><div class="lt"><div class="ltr"><button class="icon" id="cl" aria-label="ホームへ">${IC.x}</button><span class="lab">結果</span></div></div><div class="lb">${body}${miss}</div><div class="foot" style="flex-direction:column">${nxt}<button class="sec" id="hm">ホームへもどる</button></div></div>`;sess.done=true}
+
+async function playAll(){const st=sess.steps[sess.i],l=L[sess.li-1],tok=sess.tok={};
+ for(let i=0;i<l.d.length;i++){if(sess.tok!==tok||sess.steps[sess.i]!==st)return;st.on=i;render();await speak(l.d[i][1]);await new Promise(r=>setTimeout(r,350))}
+ if(sess.tok===tok){st.on=-1;render()}}
+
+/* ===== 操作 ===== */
+app.addEventListener('click',e=>{const t=e.target.closest('button,#card');if(!t)return;const id=t.id,ds=t.dataset;
+ if(ds.sp){S.speed=ds.sp;save();document.querySelectorAll('[data-sp]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sp===S.speed));return}
+ if(ds.go){startLesson(+ds.go);return}
+ if(ds.tone){speak(TONES[ds.tone][0]);return}
+ if(id==='opt'){sheet=true;resetArm=false;home();return}
+ if(id==='shx'){sheet=false;home();return}
+ if(id==='auto'){S.auto=!S.auto;save();home();return}
+ if(id==='rst'){if(!resetArm){resetArm=true;home();return}S={les:{},rev:[],weak:[],speed:S.speed,auto:S.auto,up:0};save();sheet=false;resetArm=false;home();return}
+ if(id==='rv'){startReview();return}
+ if(id==='wk'){startDeck(shuf(S.weak).slice(0,20),'weak');return}
+ if(id==='al'){const ls=Object.keys(S.les).map(Number);const src=ls.length?ls:[1];startDeck(shuf(src.flatMap(li=>L[li-1].w.map((_,i)=>li+'.'+i))).slice(0,20),'all');return}
+ if(id==='hm'||id==='cl'){sess&&(sess.tok=null);home();return}
+ if(!sess)return;const st=sess.steps[sess.i];
+ if(id==='card'||id==='flip'){if(st.t==='deck'&&!st.flip){st.flip=true;render();if(S.auto)speak(W(st.q[0])[0])}return}
+ if(id==='say'){e.stopPropagation();speak(W(st.q[0])[0]);return}
+ if(id==='mada'){deckAns(false);return}
+ if(id==='obe'){deckAns(true);return}
+ if(ds.tg){st[ds.tg]=!st[ds.tg];render();return}
+ if(ds.ln){sess.tok=null;st.on=+ds.ln;render();speak(L[sess.li-1].d[+ds.ln][1]).then(()=>{if(st.on===+ds.ln&&sess&&sess.steps[sess.i]===st){st.on=-1;render()}});return}
+ if(id==='all'){playAll();return}
+ if(id==='pl'){speak(st.q.audio);return}
+ if(id==='peek'){st.peek=!st.peek;render();return}
+ if(id==='exs'){speak(st.q.ex[0]);return}
+ if(ds.c){answer(+ds.c);return}
+ if(id==='nx'){sess.tok=null;sess.i++;go()}
+});
+app.addEventListener('keydown',e=>{if(e.target.id==='card'&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.target.click()}});
+document.addEventListener('click',e=>{if(e.target.id==='sh'){sheet=false;home()}});
+
+home();
+
+/* ===== Claude上ではアカウントに進み具合を保存・音声の予備 ===== */
+(async()=>{try{if(!window.claude||!window.claude.use)return;
+ claude.use('tts').then(t=>{if(t){tts=t;if(!sess)home()}}).catch(()=>{});
+ const db=await claude.use('db'),user=await claude.use('user');if(!db||!user)return;const uid=await user.id();if(!uid)return;
+ const ref=db.doc('data/users/'+uid+'/progress');const snap=await ref.get();
+ if(snap.exists){const d=snap.data();if(d&&(d.up||0)>(S.up||0)){S=Object.assign({les:{},rev:[],weak:[],speed:'n',auto:true,up:0},JSON.parse(JSON.stringify(d)));try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(!sess)home()}}
+ remote=ref;if(!snap.metadata||!snap.metadata.fromCache){if(!snap.exists&&S.up)push();else if(snap.exists&&(S.up||0)>(snap.data().up||0))push()}
+}catch(e){}})();
+
+/* GitHub Pagesで開いたときはオフラインでも使えるようにする */
+try{if(/github\.io$/.test(location.hostname)){const m=document.createElement('link');m.rel='manifest';m.href='manifest.webmanifest';document.head.appendChild(m);navigator.serviceWorker&&navigator.serviceWorker.register('sw.js').catch(()=>{})}}catch(e){}
+}
+</script>
+</body>
+</html>
